@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>समस्या दर्ज करें - ग्राम पंचायत बासनी कला</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <h1>🔴 समस्या दर्ज करें</h1>
+        <p>ग्राम पंचायत बासनी कला</p>
+    </header>
+
+    <div class="container">
+
+        <a href="/" class="back-link">⬅️ मुख्य पेज पर वापस जाएं</a>
+
+        <!-- सफलता या त्रुटि संदेश -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message|safe }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="form-card">
+            <form action="/complaint" method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="name">👤 आपका पूरा नाम <span class="req">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="उदा. रमेश कुमार" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">📱 मोबाइल नंबर <span class="req">*</span></label>
+                    <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ward">📍 वार्ड नंबर <span class="req">*</span></label>
+                    <select id="ward" name="ward" required>
+                        <option value="" disabled selected>वार्ड चुनें</option>
+                        {% for i in range(1, 16) %}
+                            <option value="वार्ड {{ i }}">वार्ड {{ i }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">📂 समस्या की श्रेणी <span class="req">*</span></label>
+                    <select id="category" name="category" required>
+                        <option value="" disabled selected>श्रेणी चुनें</option>
+                        <option value="पानी">💧 पानी की समस्या</option>
+                        <option value="सड़क">🛣️ सड़क की समस्या</option>
+                        <option value="नाली">🧱 नाली / जलभराव</option>
+                        <option value="बिजली">⚡ बिजली की समस्या</option>
+                        <option value="स्ट्रीट लाइट">💡 स्ट्रीट लाइट खराब</option>
+                        <option value="सफाई">🧹 सफाई व्यवस्था</option>
+                        <option value="कचरा">🗑️ कचरा निस्तारण</option>
+                        <option value="स्कूल">🏫 स्कूल संबंधित</option>
+                        <option value="स्वास्थ्य">🏥 स्वास्थ्य केंद्र</option>
+                        <option value="राशन">🌾 राशन संबंधित</option>
+                        <option value="नरेगा">👷 नरेगा संबंधित</option>
+                        <option value="पेंशन">👵 पेंशन योजना</option>
+                        <option value="आवास">🏠 आवास योजना</option>
+                        <option value="अन्य">📝 अन्य समस्या</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">✍️ समस्या का पूरा विवरण <span class="req">*</span></label>
+                    <textarea id="description" name="description" rows="4" placeholder="समस्या के बारे में विस्तार से लिखें..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="photo">📷 समस्या की फोटो (वैकल्पिक)</label>
+                    <input type="file" id="photo" name="photo" accept="image/*">
+                    <small class="help-text">केवल फोटो (JPG, PNG, JPEG) चुनें। अधिकतम साइज 5MB।</small>
+                </div>
+
+                <button type="submit" class="submit-btn">✅ समस्या दर्ज करें (Submit)</button>
+            </form>
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 ग्राम पंचायत बासनी कला</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

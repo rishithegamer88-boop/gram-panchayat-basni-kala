@@ -1,0 +1,384 @@
+/* --- Google Fonts & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333333;
+    line-height: 1.6;
+    padding-bottom: 60px;
+}
+
+/* --- Container --- */
+.container {
+    width: 92%;
+    max-width: 900px;
+    margin: auto;
+    padding: 15px 0;
+}
+
+/* --- Header Section --- */
+.header {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.header h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* --- Stats Dashboard (सांख्यिकी) --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    border-top: 4px solid #ccc;
+}
+
+.stat-card.total { border-color: #1976d2; }
+.stat-card.pending { border-color: #d32f2f; }
+.stat-card.in-progress { border-color: #f57c00; }
+.stat-card.resolved { border-color: #388e3c; }
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.stat-card .count {
+    font-size: 24px;
+    font-weight: bold;
+    color: #222;
+}
+
+/* --- Main Big Buttons (मुख्य बड़े बटन) --- */
+.menu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.btn-card {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+    transition: transform 0.1s ease;
+}
+
+.btn-card:active {
+    transform: scale(0.98);
+}
+
+.btn-card .icon {
+    font-size: 28px;
+    margin-right: 15px;
+}
+
+/* बटन के रंग */
+.btn-red { background-color: #d32f2f; }
+.btn-blue { background-color: #1976d2; }
+.btn-orange { background-color: #f57c00; }
+.btn-green { background-color: #2e7d32; }
+.btn-purple { background-color: #7b1fa2; }
+.btn-teal { background-color: #00796b; }
+
+/* --- Notices Section (सूचना बोर्ड) --- */
+.notice-box {
+    background: #fff8e1;
+    border-left: 5px solid #ffb300;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+.notice-box h2 {
+    font-size: 18px;
+    color: #b78103;
+    margin-bottom: 10px;
+}
+
+.notice-item {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.notice-item h4 {
+    color: #333;
+    font-size: 16px;
+}
+
+.notice-item p {
+    font-size: 14px;
+    color: #555;
+    margin: 4px 0;
+}
+
+.notice-item .date {
+    font-size: 12px;
+    color: #888;
+}
+
+/* --- Footer --- */
+.footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: #777;
+    margin-top: 30px;
+}
+
+.admin-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #1976d2;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Desktop View Optimization */
+@media (min-width: 600px) {
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+/* --- Detail Cards & Status Badges --- */
+.detail-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.status-लंबित {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.status-कार्यवाही\ में {
+    background-color: #fff3e0;
+    color: #e65100;
+    border: 1px solid #ffe0b2;
+}
+
+.status-हल\ हो\ गई {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.box-desc {
+    background: #f9f9f9;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 6px;
+    border: 1px solid #eee;
+    color: #444;
+}
+
+.action-box {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 18px;
+}
+
+.action-box h4 {
+    color: #0d47a1;
+    margin-bottom: 6px;
+}
+
+.preview-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 250px;
+    border-radius: 8px;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+}
+/* --- Public Complaints Cards --- */
+.public-card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+    border: 1px solid #e0e0e0;
+}
+
+.public-card.resolved-border {
+    border-left: 5px solid #2e7d32;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.comp-id {
+    font-size: 16px;
+    font-weight: bold;
+    color: #1976d2;
+}
+
+.card-body p {
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+.card-body .desc {
+    background: #fdfdfd;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px dashed #ddd;
+    margin-top: 6px;
+}
+
+.card-action {
+    background: #f1f8e9;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+    border-left: 4px solid #43a047;
+}
+
+.resolved-action-box {
+    background: #e8f5e9;
+    border-left: 4px solid #2e7d32;
+}
+
+.public-thumb {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+/* --- Notice Board Styles --- */
+.notice-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border-left: 6px solid #7b1fa2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.notice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.notice-header h3 {
+    color: #4a148c;
+    font-size: 18px;
+}
+
+.notice-badge {
+    background: #f3e5f5;
+    color: #7b1fa2;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.notice-body p {
+    color: #444;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* --- Contact Page Styles --- */
+.contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-top: 4px solid #00796b;
+}
+
+.contact-card h3 {
+    color: #004d40;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.contact-list {
+    list-style: none;
+}
+
+.contact-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 15px;
+}
+
+.contact-list li:last-child {
+    border-bottom: none;
+}

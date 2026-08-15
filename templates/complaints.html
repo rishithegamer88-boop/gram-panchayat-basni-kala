@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गांव की समस्याएं - ग्राम पंचायत बासनी कला</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <h1>📋 गांव की समस्याएं</h1>
+        <p>ग्राम पंचायत बासनी कला - सार्वजनिक सूची</p>
+    </header>
+
+    <div class="container">
+
+        <a href="/" class="back-link">⬅️ मुख्य पेज पर वापस जाएं</a>
+
+        <!-- शिकायत सूची -->
+        <div class="complaints-list">
+            {% if complaints %}
+                {% for item in complaints %}
+                    <div class="public-card">
+                        <div class="card-header">
+                            <span class="comp-id">{{ item.complaint_number }}</span>
+                            <span class="status-badge status-{{ item.status }}">{{ item.status }}</span>
+                        </div>
+
+                        <div class="card-body">
+                            <p><strong>📍 स्थान:</strong> {{ item.ward }}</p>
+                            <p><strong>📂 श्रेणी:</strong> {{ item.category }}</p>
+                            <p><strong>📅 दिनांक:</strong> {{ item.created_at }}</p>
+                            <p class="desc"><strong>✍️ समस्या:</strong> {{ item.description }}</p>
+
+                            {% if item.photo %}
+                                <div style="margin-top: 10px;">
+                                    <img src="{{ url_for('static', filename='uploads/' + item.photo) }}" alt="Problem Photo" class="public-thumb">
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        {% if item.admin_action %}
+                            <div class="card-action">
+                                <strong>🏛️ पंचायत की कार्रवाई:</strong> {{ item.admin_action }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-success" style="text-align: center;">
+                    🎉 वर्तमान में कोई सार्वजनिक शिकायत दर्ज नहीं है।
+                </div>
+            {% endif %}
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 ग्राम पंचायत बासनी कला</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

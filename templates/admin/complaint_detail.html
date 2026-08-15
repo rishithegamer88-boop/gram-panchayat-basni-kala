@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शिकायत विवरण - Admin Panel</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>🔒 पंचायत Admin Panel</h1>
+        <p>शिकायत विवरण एवं स्थिति अपडेट</p>
+    </header>
+
+    <div class="container">
+
+        <a href="/admin/dashboard" class="back-link">⬅️ Admin Dashboard पर वापस जाएं</a>
+
+        <!-- संदेश (Alerts) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message|safe }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="form-card">
+            <div style="border-bottom: 2px solid #eeeeee; padding-bottom: 15px; margin-bottom: 15px;">
+                <h2 style="color: #1b5e20;">शिकायत संख्या: {{ complaint['complaint_number'] }}</h2>
+                <p><strong>दर्ज करने की तारीख:</strong> {{ complaint['created_at'] }}</p>
+                <p><strong>वर्तमान स्थिति:</strong>
+                    <span style="font-weight: bold;">
+                        {{ complaint['status'] }}
+                    </span>
+                </p>
+            </div>
+
+            <!-- शिकायतकर्ता की जानकारी -->
+            <div style="margin-bottom: 20px;">
+                <h3>👤 शिकायतकर्ता की जानकारी</h3>
+                <p><strong>नाम:</strong> {{ complaint['name'] }}</p>
+                <p><strong>मोबाइल नंबर:</strong> {{ complaint['mobile'] }}</p>
+                <p><strong>वार्ड:</strong> {{ complaint['ward'] }}</p>
+                <p><strong>श्रेणी:</strong> {{ complaint['category'] }}</p>
+                <p><strong>विवरण:</strong></p>
+                <div style="background: #f9f9f9; padding: 12px; border-radius: 8px; border-left: 4px solid #1976d2; margin-top: 5px;">
+                    {{ complaint['description'] }}
+                </div>
+            </div>
+
+            <!-- समस्या की फोटो -->
+            {% if complaint['photo'] %}
+            <div style="margin-bottom: 20px;">
+                <h3>📷 नागरिक द्वारा भेजी गई फोटो</h3>
+                <div style="margin-top: 8px;">
+                    <img src="/static/uploads/{{ complaint['photo'] }}" alt="Problem Photo" style="max-width: 100%; max-height: 300px; border-radius: 8px; border: 1px solid #dddddd;">
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- स्थिति अपडेट करने का फॉर्म -->
+            <div style="background: #f1f8e9; padding: 20px; border-radius: 12px; border: 1px solid #c8e6c9; margin-top: 25px;">
+                <h3 style="color: #2e7d32; margin-bottom: 15px;">⚙️ कार्रवाई दर्ज करें / स्थिति बदलें</h3>
+
+                <form action="/admin/complaint/{{ complaint['id'] }}" method="POST" enctype="multipart/form-data">
+
+                    <div class="form-group">
+                        <label for="status">स्थिति चुनें <span class="req">*</span></label>
+                        <select id="status" name="status" required>
+                            {% if complaint['status'] == 'लंबित' %}
+                                <option value="लंबित" selected>🔴 लंबित (Pending)</option>
+                                <option value="कार्यवाही में">🟡 कार्यवाही में (In Progress)</option>
+                                <option value="हल हो गई">🟢 हल हो गई (Resolved)</option>
+                            {% elif complaint['status'] == 'कार्यवाही में' %}
+                                <option value="लंबित">🔴 लंबित (Pending)</option>
+                                <option value="कार्यवाही में" selected>🟡 कार्यवाही में (In Progress)</option>
+                                <option value="हल हो गई">🟢 हल हो गई (Resolved)</option>
+                            {% elif complaint['status'] == 'हल हो गई' %}
+                                <option value="लंबित">🔴 लंबित (Pending)</option>
+                                <option value="कार्यवाही में">🟡 कार्यवाही में (In Progress)</option>
+                                <option value="हल हो गई" selected>🟢 हल हो गई (Resolved)</option>
+                            {% else %}
+                                <option value="लंबित">🔴 लंबित (Pending)</option>
+                                <option value="कार्यवाही में">🟡 कार्यवाही में (In Progress)</option>
+                                <option value="हल हो गई">🟢 हल हो गई (Resolved)</option>
+                            {% endif %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="admin_action">पंचायत द्वारा की गई कार्रवाई का विवरण</label>
+                        <textarea id="admin_action" name="admin_action" rows="3" placeholder="कार्रवाई का विवरण लिखें...">{{ complaint['admin_action'] or '' }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resolution_photo">समाधान की फोटो अपलोड करें (वैकल्पिक)</label>
+                        <input type="file" id="resolution_photo" name="resolution_photo" accept="image/*">
+                        {% if complaint['resolution_photo'] %}
+                            <small class="help-text" style="color: green;">वर्तमान समाधान फोटो मौजूद है।</small>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="submit-btn" style="background-color: #1976d2;">💾 स्थिति अपडेट करें (Save Status)</button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 ग्राम पंचायत बासनी कला - Admin Portal</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

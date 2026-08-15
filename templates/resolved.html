@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>हल हुई समस्याएं - ग्राम पंचायत बासनी कला</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="header" style="background: linear-gradient(135deg, #1b5e20, #388e3c);">
+        <h1>🟢 हल हुई समस्याएं</h1>
+        <p>ग्राम पंचायत बासनी कला - समाधान की गई समस्याओं का विवरण</p>
+    </header>
+
+    <div class="container">
+
+        <a href="/" class="back-link">⬅️ मुख्य पेज पर वापस जाएं</a>
+
+        <div class="complaints-list">
+            {% if resolved_list %}
+                {% for item in resolved_list %}
+                    <div class="public-card resolved-border">
+                        <div class="card-header">
+                            <span class="comp-id">{{ item.complaint_number }}</span>
+                            <span class="status-badge status-हल\ हो\ गई">🟢 हल हो गई</span>
+                        </div>
+
+                        <div class="card-body">
+                            <p><strong>📍 स्थान:</strong> {{ item.ward }}</p>
+                            <p><strong>📂 श्रेणी:</strong> {{ item.category }}</p>
+                            <p><strong>📅 समाधान दिनांक:</strong> {{ item.resolved_at or item.updated_at }}</p>
+                            <p class="desc"><strong>✍️ मूल समस्या:</strong> {{ item.description }}</p>
+                        </div>
+
+                        <div class="card-action resolved-action-box">
+                            <h4 style="color: #2e7d32; margin-bottom: 6px;">✅ समाधान विवरण:</h4>
+                            <p>{{ item.admin_action or 'पंचायत द्वारा कार्य सफलतापूर्वक पूर्ण किया गया।' }}</p>
+
+                            {% if item.resolution_photo %}
+                                <div style="margin-top: 10px;">
+                                    <strong>📷 कार्य पूर्णता की फोटो:</strong><br>
+                                    <img src="{{ url_for('static', filename='uploads/' + item.resolution_photo) }}" alt="Resolution Photo" class="public-thumb">
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-success" style="text-align: center;">
+                    📋 अभी कोई हल की गई शिकायत उपलब्ध नहीं है।
+                </div>
+            {% endif %}
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 ग्राम पंचायत बासनी कला</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

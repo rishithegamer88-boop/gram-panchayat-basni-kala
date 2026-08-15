@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पंचायत कर्मचारी लॉगिन - ग्राम पंचायत बासनी कला</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="header" style="background: linear-gradient(135deg, #263238, #37474f);">
+        <h1>🔒 पंचायत कर्मचारी लॉगिन</h1>
+        <p>ग्राम पंचायत बासनी कला - एडमिन पोर्टल</p>
+    </header>
+
+    <div class="container" style="max-width: 450px;">
+
+        <a href="/" class="back-link">⬅️ मुख्य वेबसाइट पर जाएं</a>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message|safe }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="form-card">
+            <form action="/admin/login" method="POST">
+
+                <div class="form-group">
+                    <label for="username">👤 यूजरनेम (Username)</label>
+                    <input type="text" id="username" name="username" placeholder="यूजरनेम दर्ज करें" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">🔑 पासवर्ड (Password)</label>
+                    <input type="password" id="password" name="password" placeholder="पासवर्ड दर्ज करें" required>
+                </div>
+
+                <button type="submit" class="submit-btn" style="background-color: #37474f;">लॉगिन करें (Login)</button>
+            </form>
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 ग्राम पंचायत बासनी कला</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

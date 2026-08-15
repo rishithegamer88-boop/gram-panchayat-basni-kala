@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>एडमिन डैशबोर्ड - ग्राम पंचायत बासनी कला</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="header" style="background: linear-gradient(135deg, #1e3c72, #2a5298);">
+        <h1>🏛️ ग्राम पंचायत बासनी कला - एडमिन पोर्टल</h1>
+        <p>लॉगिन यूजर: <strong>{{ session.get('admin_user') }}</strong> | <a href="/admin/logout" style="color: #ffcdd2; text-decoration: underline; font-weight: bold;">लॉगआउट करें</a></p>
+    </header>
+
+    <div class="container" style="max-width: 1000px;">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message|safe }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- आंकड़े (Stats) -->
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <h3>कुल शिकायतें</h3>
+                <div class="count">{{ stats.total }}</div>
+            </div>
+            <div class="stat-card pending">
+                <h3>लंबित</h3>
+                <div class="count">{{ stats.pending }}</div>
+            </div>
+            <div class="stat-card in-progress">
+                <h3>कार्यवाही में</h3>
+                <div class="count">{{ stats.in_progress }}</div>
+            </div>
+            <div class="stat-card resolved">
+                <h3>हल हुई</h3>
+                <div class="count">{{ stats.resolved }}</div>
+            </div>
+        </div>
+
+        <!-- 1. नई सूचना जारी करने का बॉक्स -->
+        <div class="form-card" style="margin-bottom: 30px;">
+            <h3 style="color: #1e3c72; margin-bottom: 15px;">📢 नई पंचायत सूचना प्रकाशित करें</h3>
+            <form action="/admin/add-notice" method="POST">
+                <div class="form-group">
+                    <label for="title">सूचना का शीर्षक <span class="req">*</span></label>
+                    <input type="text" id="title" name="title" placeholder="उदा. ग्राम सभा बैठक / टीकाकरण अभियान" required>
+                </div>
+                <div class="form-group">
+                    <label for="notice_date">दिनांक <span class="req">*</span></label>
+                    <input type="date" id="notice_date" name="notice_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">सूचना का पूरा विवरण <span class="req">*</span></label>
+                    <textarea id="description" name="description" rows="3" placeholder="विवरण यहाँ लिखें..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" style="background-color: #1e3c72;">📢 सूचना प्रकाशित करें</button>
+            </form>
+        </div>
+
+        <!-- 2. सभी शिकायतों की टेबल -->
+        <div class="form-card">
+            <h3 style="color: #333; margin-bottom: 15px;">📋 सभी दर्ज शिकायतें (Complaints Management)</h3>
+
+            <div style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>शिकायत सं.</th>
+                            <th>दिनांक</th>
+                            <th>शिकायतकर्ता</th>
+                            <th>मोबाइल</th>
+                            <th>वार्ड</th>
+                            <th>श्रेणी</th>
+                            <th>स्थिति</th>
+                            <th>कार्रवाई</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if complaints %}
+                            {% for item in complaints %}
+                                <tr>
+                                    <td><strong>{{ item.complaint_number }}</strong></td>
+                                    <td>{{ item.created_at[:10] }}</td>
+                                    <td>{{ item.name }}</td>
+                                    <td>{{ item.mobile }}</td>
+                                    <td>{{ item.ward }}</td>
+                                    <td>{{ item.category }}</td>
+                                    <td>
+                                        <span class="status-badge status-{{ item.status }}">{{ item.status }}</span>
+                                    </td>
+                                    <td>
+                                        <a href="/admin/complaint/{{ item.id }}" class="btn-action">अपडेट करें ✏️</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" style="text-align: center; padding: 20px;">कोई शिकायत दर्ज नहीं है।</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 ग्राम पंचायत बासनी कला - एडमिन पोर्टल</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

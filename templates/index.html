@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ग्राम पंचायत बासनी कला - आधिकारिक पोर्टल</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <h1>🏡 ग्राम पंचायत बासनी कला</h1>
+        <p>“आपकी समस्या, पंचायत तक”</p>
+    </header>
+
+    <div class="container">
+
+        <!-- आंकड़े / सांख्यिकी (Stats) -->
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <h3>कुल शिकायतें</h3>
+                <div class="count">{{ stats.total }}</div>
+            </div>
+            <div class="stat-card pending">
+                <h3>लंबित</h3>
+                <div class="count">{{ stats.pending }}</div>
+            </div>
+            <div class="stat-card in-progress">
+                <h3>कार्यवाही में</h3>
+                <div class="count">{{ stats.in_progress }}</div>
+            </div>
+            <div class="stat-card resolved">
+                <h3>हल हुई</h3>
+                <div class="count">{{ stats.resolved }}</div>
+            </div>
+        </div>
+
+        <!-- मुख्य बड़े बटन्स (Large Buttons for easy navigation) -->
+        <div class="menu-grid">
+            <a href="/complaint" class="btn-card btn-red">
+                <span class="icon">🔴</span>
+                <span>समस्या दर्ज करें</span>
+            </a>
+
+            <a href="/complaint-status" class="btn-card btn-blue">
+                <span class="icon">🔍</span>
+                <span>अपनी समस्या देखें</span>
+            </a>
+
+            <a href="/complaints" class="btn-card btn-orange">
+                <span class="icon">📋</span>
+                <span>गांव की समस्याएं</span>
+            </a>
+
+            <a href="/resolved" class="btn-card btn-green">
+                <span class="icon">🟢</span>
+                <span>हल हुई समस्याएं</span>
+            </a>
+
+            <a href="/notices" class="btn-card btn-purple">
+                <span class="icon">📢</span>
+                <span>पंचायत की सूचना</span>
+            </a>
+
+            <a href="/contact" class="btn-card btn-teal">
+                <span class="icon">☎️</span>
+                <span>पंचायत से संपर्क</span>
+            </a>
+        </div>
+
+        <!-- नवीनतम सूचनाएं (Recent Notices) -->
+        {% if notices %}
+        <div class="notice-box">
+            <h2>📢 पंचायत सूचना बोर्ड (Latest Notices)</h2>
+            {% for notice in notices %}
+            <div class="notice-item">
+                <h4>{{ notice.title }}</h4>
+                <p>{{ notice.description }}</p>
+                <span class="date">📅 दिनांक: {{ notice.notice_date }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 ग्राम पंचायत बासनी कला. सर्वाधिकार सुरक्षित।</p>
+            <a href="/admin/login" class="admin-link">🔒 पंचायत कर्मचारी लॉगिन (Admin)</a>
+        </footer>
+
+    </div>
+
+</body>
+</html>

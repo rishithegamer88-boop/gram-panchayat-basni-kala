@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पंचायत सूचनाएं - ग्राम पंचायत बासनी कला</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="header" style="background: linear-gradient(135deg, #4a148c, #7b1fa2);">
+        <h1>📢 पंचायत सूचना बोर्ड</h1>
+        <p>ग्राम पंचायत बासनी कला - सार्वजनिक घोषणाएं व आदेश</p>
+    </header>
+
+    <div class="container">
+
+        <a href="/" class="back-link">⬅️ मुख्य पेज पर वापस जाएं</a>
+
+        <div class="notices-container">
+            {% if notices %}
+                {% for notice in notices %}
+                    <div class="notice-card">
+                        <div class="notice-header">
+                            <h3>📢 {{ notice.title }}</h3>
+                            <span class="notice-badge">📅 दिनांक: {{ notice.notice_date }}</span>
+                        </div>
+                        <div class="notice-body">
+                            <p>{{ notice.description }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-success" style="text-align: center;">
+                    📋 वर्तमान में कोई नई सूचना उपलब्ध नहीं है।
+                </div>
+            {% endif %}
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 ग्राम पंचायत बासनी कला</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

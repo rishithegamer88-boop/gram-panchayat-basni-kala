@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>शिकायत की स्थिति - ग्राम पंचायत बासनी कला</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <h1>🔍 शिकायत की स्थिति देखें</h1>
+        <p>ग्राम पंचायत बासनी कला</p>
+    </header>
+
+    <div class="container">
+
+        <a href="/" class="back-link">⬅️ मुख्य पेज पर वापस जाएं</a>
+
+        <!-- सर्च फॉर्म -->
+        <div class="form-card">
+            <form action="/complaint-status" method="GET">
+                <div class="form-group">
+                    <label for="complaint_number">🔢 अपनी शिकायत संख्या दर्ज करें:</label>
+                    <input type="text" id="complaint_number" name="complaint_number" value="{{ searched_id or '' }}" placeholder="उदा. BK-2026-00001" required>
+                </div>
+                <button type="submit" class="submit-btn" style="background-color: #1976d2;">🔍 स्थिति जांचें (Check Status)</button>
+            </form>
+        </div>
+
+        <!-- त्रुटि संदेश अगर शिकायत नहीं मिली -->
+        {% if not_found %}
+            <div class="alert alert-error" style="margin-top: 20px;">
+                ❌ इस शिकायत संख्या (<strong>{{ searched_id }}</strong>) का कोई रिकॉर्ड नहीं मिला। कृपया संख्या दोबारा जांचें।
+            </div>
+        {% endif %}
+
+        <!-- शिकायत का विवरण कार्ड -->
+        {% if complaint %}
+            <div class="detail-card">
+                <div class="status-badge status-{{ complaint.status }}">
+                    स्थिति: {{ complaint.status }}
+                </div>
+
+                <h3>शिकायत संख्या: {{ complaint.complaint_number }}</h3>
+                <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+
+                <p><strong>👤 शिकायतकर्ता:</strong> {{ complaint.name }}</p>
+                <p><strong>📍 वार्ड:</strong> {{ complaint.ward }}</p>
+                <p><strong>📂 श्रेणी:</strong> {{ complaint.category }}</p>
+                <p><strong>📅 दर्ज करने की तारीख:</strong> {{ complaint.created_at }}</p>
+                <p><strong>✍️ समस्या का विवरण:</strong></p>
+                <div class="box-desc">{{ complaint.description }}</div>
+
+                {% if complaint.photo %}
+                    <div style="margin-top: 15px;">
+                        <strong>📷 संलग्न फोटो:</strong><br>
+                        <img src="{{ url_for('static', filename='uploads/' + complaint.photo) }}" alt="Problem Photo" class="preview-img">
+                    </div>
+                {% endif %}
+
+                <!-- पंचायत की कार्रवाई का भाग -->
+                <div class="action-box">
+                    <h4>🏛️ पंचायत द्वारा की गई कार्रवाई:</h4>
+                    <p>{{ complaint.admin_action or 'अभी इस शिकायत पर कार्रवाई की प्रतीक्षा है।' }}</p>
+
+                    {% if complaint.resolved_at %}
+                        <p style="margin-top: 8px; font-size: 13px; color: #2e7d32;">
+                            <strong>✅ समाधान की तारीख:</strong> {{ complaint.resolved_at }}
+                        </p>
+                    {% endif %}
+
+                    {% if complaint.resolution_photo %}
+                        <div style="margin-top: 10px;">
+                            <strong>📷 समाधान के बाद की फोटो:</strong><br>
+                            <img src="{{ url_for('static', filename='uploads/' + complaint.resolution_photo) }}" alt="Resolution Photo" class="preview-img">
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+
+        <footer class="footer">
+            <p>© 2026 ग्राम पंचायत बासनी कला</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
