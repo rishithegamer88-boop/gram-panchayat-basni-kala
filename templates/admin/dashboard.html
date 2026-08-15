@@ -4,118 +4,165 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>एडमिन डैशबोर्ड - ग्राम पंचायत बासनी कला</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light">
 
-    <header class="header" style="background: linear-gradient(135deg, #1e3c72, #2a5298);">
-        <h1>🏛️ ग्राम पंचायत बासनी कला - एडमिन पोर्टल</h1>
-        <p>लॉगिन यूजर: <strong>{{ session.get('admin_user') }}</strong> | <a href="/admin/logout" style="color: #ffcdd2; text-decoration: underline; font-weight: bold;">लॉगआउट करें</a></p>
-    </header>
-
-    <div class="container" style="max-width: 1000px;">
-
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }}">
-                        {{ message|safe }}
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-
-        <!-- आंकड़े (Stats) -->
-        <div class="stats-grid">
-            <div class="stat-card total">
-                <h3>कुल शिकायतें</h3>
-                <div class="count">{{ stats.total }}</div>
-            </div>
-            <div class="stat-card pending">
-                <h3>लंबित</h3>
-                <div class="count">{{ stats.pending }}</div>
-            </div>
-            <div class="stat-card in-progress">
-                <h3>कार्यवाही में</h3>
-                <div class="count">{{ stats.in_progress }}</div>
-            </div>
-            <div class="stat-card resolved">
-                <h3>हल हुई</h3>
-                <div class="count">{{ stats.resolved }}</div>
-            </div>
+<nav class="navbar navbar-dark bg-dark mb-4 shadow">
+    <div class="container-fluid px-4">
+        <span class="navbar-brand mb-0 h1">🏛️ ग्राम पंचायत बासनी कला — एडमिन कंट्रोल</span>
+        <div>
+            <a href="/" class="btn btn-outline-light btn-sm me-2" target="_blank">वेबसाइट देखें</a>
+            <a href="{{ url_for('admin_logout') }}" class="btn btn-danger btn-sm">लॉगआउट</a>
         </div>
+    </div>
+</nav>
 
-        <!-- 1. नई सूचना जारी करने का बॉक्स -->
-        <div class="form-card" style="margin-bottom: 30px;">
-            <h3 style="color: #1e3c72; margin-bottom: 15px;">📢 नई पंचायत सूचना प्रकाशित करें</h3>
-            <form action="/admin/add-notice" method="POST">
-                <div class="form-group">
-                    <label for="title">सूचना का शीर्षक <span class="req">*</span></label>
-                    <input type="text" id="title" name="title" placeholder="उदा. ग्राम सभा बैठक / टीकाकरण अभियान" required>
+<div class="container-fluid px-4">
+
+    <!-- फ़्लैश मैसेज -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+            {{ message | safe }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- 1. नई सूचना प्रकाशित करने का बॉक्स -->
+    <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">📢 सरपंच / पंचायत की नई सूचना जारी करें</h5>
+        </div>
+        <div class="card-body">
+            <form action="{{ url_for('admin_add_notice') }}" method="POST" class="row g-3">
+                <div class="col-md-5">
+                    <label class="form-label fw-semibold">सूचना का शीर्षक</label>
+                    <input type="text" name="title" class="form-control" placeholder="उदा. ग्राम सभा बैठक / विकास कार्य" required>
                 </div>
-                <div class="form-group">
-                    <label for="notice_date">दिनांक <span class="req">*</span></label>
-                    <input type="date" id="notice_date" name="notice_date" required>
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">दिनांक</label>
+                    <input type="date" name="notice_date" class="form-control" required>
                 </div>
-                <div class="form-group">
-                    <label for="description">सूचना का पूरा विवरण <span class="req">*</span></label>
-                    <textarea id="description" name="description" rows="3" placeholder="विवरण यहाँ लिखें..." required></textarea>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-success w-100 fw-semibold">➕ सूचना जारी करें</button>
                 </div>
-                <button type="submit" class="submit-btn" style="background-color: #1e3c72;">📢 सूचना प्रकाशित करें</button>
+                <div class="col-12">
+                    <label class="form-label fw-semibold">विस्तृत विवरण</label>
+                    <textarea name="description" class="form-control" rows="2" placeholder="सूचना का पूरा विवरण यहाँ लिखें..." required></textarea>
+                </div>
             </form>
         </div>
+    </div>
 
-        <!-- 2. सभी शिकायतों की टेबल -->
-        <div class="form-card">
-            <h3 style="color: #333; margin-bottom: 15px;">📋 सभी दर्ज शिकायतें (Complaints Management)</h3>
+    <!-- 2. दो अलग कॉलम: सूचनाएं एवं शिकायतें -->
+    <div class="row">
 
-            <div style="overflow-x: auto;">
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th>शिकायत सं.</th>
-                            <th>दिनांक</th>
-                            <th>शिकायतकर्ता</th>
-                            <th>मोबाइल</th>
-                            <th>वार्ड</th>
-                            <th>श्रेणी</th>
-                            <th>स्थिति</th>
-                            <th>कार्रवाई</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% if complaints %}
-                            {% for item in complaints %}
-                                <tr>
-                                    <td><strong>{{ item.complaint_number }}</strong></td>
-                                    <td>{{ item.created_at[:10] }}</td>
-                                    <td>{{ item.name }}</td>
-                                    <td>{{ item.mobile }}</td>
-                                    <td>{{ item.ward }}</td>
-                                    <td>{{ item.category }}</td>
-                                    <td>
-                                        <span class="status-badge status-{{ item.status }}">{{ item.status }}</span>
-                                    </td>
-                                    <td>
-                                        <a href="/admin/complaint/{{ item.id }}" class="btn-action">अपडेट करें ✏️</a>
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                        {% else %}
+        <!-- कॉलम 1: जारी सूचनाएं (हटाने का विकल्प) -->
+        <div class="col-lg-5 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">📋 जारी सूचनाएं</h5>
+                    <span class="badge bg-light text-dark">{{ notices|length }}</span>
+                </div>
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
                             <tr>
-                                <td colspan="8" style="text-align: center; padding: 20px;">कोई शिकायत दर्ज नहीं है।</td>
+                                <th>विवरण</th>
+                                <th>दिनांक</th>
+                                <th class="text-center">हटाएं</th>
                             </tr>
-                        {% endif %}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {% for notice in notices %}
+                            <tr>
+                                <td>
+                                    <strong>{{ notice.title }}</strong><br>
+                                    <small class="text-muted">{{ notice.description }}</small>
+                                </td>
+                                <td><small class="text-nowrap">{{ notice.notice_date }}</small></td>
+                                <td class="text-center">
+                                    <form action="{{ url_for('admin_delete_notice', notice_id=notice.id) }}" method="POST" onsubmit="return confirm('क्या आप इस सूचना को हटाना चाहते हैं?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">🗑️</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="3" class="text-center text-muted py-4">कोई सूचना नहीं है।</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
-        <footer class="footer">
-            <p>© 2026 ग्राम पंचायत बासनी कला - एडमिन पोर्टल</p>
-        </footer>
+        <!-- कॉलम 2: नागरिक शिकायतें (हल करने / हटाने का विकल्प) -->
+        <div class="col-lg-7 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">📬 नागरिक शिकायतें</h5>
+                    <span class="badge bg-danger">{{ complaints|length }}</span>
+                </div>
+                <div class="card-body p-0 table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>क्र. / नागरिक</th>
+                                <th>श्रेणी / विवरण</th>
+                                <th>स्थिति</th>
+                                <th class="text-center">कार्रवाई</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for c in complaints %}
+                            <tr>
+                                <td>
+                                    <span class="badge bg-secondary">#{{ c.complaint_number }}</span><br>
+                                    <strong>{{ c.name }}</strong><br>
+                                    <small class="text-muted">📞 {{ c.mobile }}</small>
+                                </td>
+                                <td>
+                                    <small class="badge bg-light text-dark border">{{ c.category }}</small><br>
+                                    <small>{{ c.description }}</small>
+                                </td>
+                                <td>
+                                    {% if c.status == 'हल हो गई' %}
+                                        <span class="badge bg-success">✓ हल हो गई</span>
+                                    {% elif c.status == 'कार्यवाही में' %}
+                                        <span class="badge bg-info text-dark">कार्यवाही में</span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">लंबित</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex gap-1 justify-content-center">
+                                        {% if c.status != 'हल हो गई' %}
+                                        <form action="{{ url_for('admin_quick_resolve', complaint_id=c.id) }}" method="POST">
+                                            <button type="submit" class="btn btn-sm btn-success" title="शिकायत को हल मार्क करें">✓ हल</button>
+                                        </form>
+                                        {% endif %}
+                                        <form action="{{ url_for('admin_delete_complaint', complaint_id=c.id) }}" method="POST" onsubmit="return confirm('क्या आप इस शिकायत को हटाना चाहते हैं?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="हटाएं">✕</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="4" class="text-center text-muted py-4">कोई शिकायत दर्ज नहीं है।</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
 
     </div>
+</div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -286,9 +286,13 @@ def admin_dashboard():
 
     cursor.execute("SELECT * FROM complaints ORDER BY id DESC")
     all_complaints = cursor.fetchall()
+
+    cursor.execute("SELECT * FROM notices ORDER BY id DESC")
+    all_notices = cursor.fetchall()
+
     conn.close()
 
-    return render_template('admin/dashboard.html', stats=stats, complaints=all_complaints)
+    return render_template('admin/dashboard.html', stats=stats, complaints=all_complaints, notices=all_notices)
 
 
 # 10. एडमिन द्वारा नई सूचना जारी करना
@@ -369,6 +373,46 @@ def admin_complaint_detail(complaint_id):
 
     return render_template('admin/complaint_detail.html', complaint=comp)
 
+# सूचना हटाने का रूट
+@app.route('/admin/delete-notice/<int:notice_id>', methods=['POST'])
+@admin_login_required
+def admin_delete_notice(notice_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM notices WHERE id = ?", (notice_id,))
+    conn.commit()
+    conn.close()
+    flash("सूचना सफलतापूर्वक हटा दी गई!", "success")
+    return redirect(url_for('admin_dashboard'))
+
+# शिकायत तुरंत हल करने का रूट
+@app.route('/admin/resolve-complaint/<int:complaint_id>', methods=['POST'])
+@admin_login_required
+def admin_quick_resolve(complaint_id):
+    now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+        UPDATE complaints 
+        SET status = 'हल हो गई', updated_at = ?, resolved_at = ? 
+        WHERE id = ?
+    ''', (now, now, complaint_id))
+    conn.commit()
+    conn.close()
+    flash("शिकायत सफलतापूर्वक हल हो गई!", "success")
+    return redirect(url_for('admin_dashboard'))
+
+# शिकायत हटाने का रूट
+@app.route('/admin/delete-complaint/<int:complaint_id>', methods=['POST'])
+@admin_login_required
+def admin_delete_complaint(complaint_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM complaints WHERE id = ?", (complaint_id,))
+    conn.commit()
+    conn.close()
+    flash("शिकायत सफलतापूर्वक हटा दी गई!", "success")
+    return redirect(url_for('admin_dashboard'))
 
 # 12. एडमिन लॉगआउट
 @app.route('/admin/logout')
