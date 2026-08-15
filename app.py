@@ -12,7 +12,10 @@ app.config['SECRET_KEY'] = 'basni-kala-secret-key-2026'
 
 # पाथ सेटिंग्स
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, 'database', 'basnikala.db')
+
+# डेटाबेस फ़ाइल को सीधे बेस डायरेक्टरी में रखें
+DB_PATH = os.path.join(BASE_DIR, 'basnikala.db')
+
 UPLOAD_FOLDER = os.path.join(BASE_DIR, 'static', 'uploads')
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['MAX_CONTENT_LENGTH'] = 5 * 1024 * 1024  # 5 MB limit
