@@ -9,6 +9,8 @@ from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'basni-kala-secret-key-2026'
+# एडमिन का लॉगिन सेशन ठीक 24 घंटे तक चालू रहेगा
+app.config['PERMANENT_SESSION_LIFETIME'] = datetime.timedelta(hours=24)
 
 # पाथ सेटिंग्स
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -255,6 +257,7 @@ def admin_login():
         conn.close()
 
         if admin and check_password_hash(admin['password_hash'], password):
+            session.permanent = True  # <-- यह 24 घंटे का टाइमर एक्टिव करता है
             session['admin_logged_in'] = True
             session['admin_user'] = username
             flash("सफलतापूर्वक लॉगिन हो गया!", "success")
